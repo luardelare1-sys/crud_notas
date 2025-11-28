@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD de Notas</title>
+</head>
+<body>
+  <h1>CRUD de Notas (Frontend)</h1>
+
+  <button id="btn-cargar">Cargar notas</button>
+
+  <pre id="salida"></pre>
+
+  <script>
+    const btn = document.getElementById("btn-cargar");
+    const salida = document.getElementById("salida");
+
+    btn.addEventListener("click", async () => {
+      try {
+        const resp = await fetch("/notas");
+        if (!resp.ok) {
+          salida.textContent = "Error al obtener notas: " + resp.status;
+          return;
+        }
+        const data = await resp.json();
+        // Mostramos las notas como texto crudo por ahora
+        salida.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        salida.textContent = "Error de red: " + err;
+      }
+    });
+  </script>
+</body>
+</html>
