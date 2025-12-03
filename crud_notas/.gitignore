@@ -1,0 +1,24 @@
+.venv/
+venv/
+env/
+.env
+
+
+
+
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDEs/editors
+.vscode/
+.idea/
+
+# Base de datos local (NO subir si prefieres)
+notas.db
+
+# Sistema
+.DS_Store
+
